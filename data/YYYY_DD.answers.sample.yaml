@@ -1,0 +1,34 @@
+# Template for day answers files.
+# Copy into data/YYYY_DD/YYYY_DD.answers.yaml, replacing YYYY with the
+# 4-digit year and DD with the zero-padded 2-digit day (e.g. 2026_01.answers.yaml).
+#
+# Supported fields per test case:
+#   name:    Optional pytest test ID suffix (defaults to case-00, case-01, ...).
+#   input:   Inline string/block scalar, or `!file relative_path.txt` (resolved relative to this file).
+#   answer:  Expected result. Omit or set to null while solving to run the code as XFAIL and print the result.
+#   timeout: Optional per-case timeout in seconds, overriding the default in pyproject.toml (0 disables).
+
+part_1:
+  - name: sample-00
+    input: single-line-sample
+    answer: 42
+  - name: sample-01
+    input: |
+      multi-line
+      sample
+      input
+    answer: 123
+  - name: puzzle
+    input: !file YYYY_DD_input.txt
+    answer: 98765
+
+part_2:
+  - name: sample-00
+    input: !file YYYY_DD_sample.txt
+    answer: 456
+  - name: puzzle
+    input: !file YYYY_DD_input.txt
+    # Omit answer (or leave null) while solving to run and report the output as XFAIL
+    answer: null
+    # Override the default timeout (in seconds) for a legitimately slow puzzle
+    timeout: 30
