@@ -8,10 +8,22 @@ authors = [
 readme = "README.md"
 requires-python = ">=3.15"
 dependencies = [
+    "pytest (>=9.2.0,<10.0.0)",
+    "ruamel-yaml (>=0.19.1,<0.20.0)",
+    "pytest-timeout (>=2.4.0,<3.0.0)"
 ]
+
+[project.scripts]
+aoc = 'aoc2026.cli:cli_main'
 
 [tool.poetry]
 packages = [{include = "aoc2026", from = "src"}]
+
+[tool.black]
+line-length = 120
+
+[tool.pytest.ini_options]
+timeout = 5
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]

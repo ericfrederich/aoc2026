@@ -1,0 +1,4 @@
+*
+!.gitignore
+!fetch.py
+!YYYY_DD.answers.sample.yaml
